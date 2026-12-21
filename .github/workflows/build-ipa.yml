@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build-unsigned-ipa:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
