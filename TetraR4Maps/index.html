@@ -2117,20 +2117,35 @@
     let isNavigating = false, autoFollowCamera = true, isOverviewMode = false;
     let recenterTimeout = null, pickingWaypointMode = false;
 
+    const G_DARK_STYLE = encodeURIComponent(
+      's.t:0|s.e:g|p.c:#ff0e1420,' +
+      's.t:0|s.e:l.t.f|p.c:#ffcbd5e1,' +
+      's.t:0|s.e:l.t.s|p.c:#ff080c14,' +
+      's.t:2|s.e:g|p.c:#ff0c1a17,' +
+      's.t:2|s.e:l|p.v:off,' +
+      's.t:4|s.e:l.i|p.v:off,' +
+      's.t:3|s.e:g.f|p.c:#ff1b2538,' +
+      's.t:3|s.e:g.s|p.c:#ff0b101a,' +
+      's.t:49|s.e:g.f|p.c:#ff273652,' +
+      's.t:6|s.e:g|p.c:#ff060a12'
+    );
+    const G_CLEAN_LIGHT = encodeURIComponent('s.t:2|s.e:l.i|p.v:off,s.t:4|s.e:l.i|p.v:off');
+
     const TILE_URLS = {
-      'carto-dark': 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-      'carto-light': 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-      'g-traffic': 'https://mt1.google.com/vt/lyrs=m,traffic&hl=vi&x={x}&y={y}&z={z}',
-      'g-sat': 'https://mt1.google.com/vt/lyrs=y&hl=vi&x={x}&y={y}&z={z}'
+      'carto-dark': `https://{s}.google.com/vt/lyrs=m&hl=vi&scale=2&x={x}&y={y}&z={z}&apistyle=${G_DARK_STYLE}`,
+      'carto-light': `https://{s}.google.com/vt/lyrs=m&hl=vi&scale=2&x={x}&y={y}&z={z}&apistyle=${G_CLEAN_LIGHT}`,
+      'g-traffic': 'https://{s}.google.com/vt/lyrs=m,traffic&hl=vi&scale=2&x={x}&y={y}&z={z}',
+      'g-sat': 'https://{s}.google.com/vt/lyrs=y&hl=vi&scale=2&x={x}&y={y}&z={z}'
     };
+    const TILE_OPTS = { maxZoom: 20, subdomains: ['mt0', 'mt1', 'mt2', 'mt3'] };
 
     const map = L.map('map', { zoomControl: false, attributionControl: false }).setView(userLatLng, 15);
-    let currentTileLayer = L.tileLayer(TILE_URLS['carto-dark'], { maxZoom: 20 }).addTo(map);
+    let currentTileLayer = L.tileLayer(TILE_URLS['carto-dark'], TILE_OPTS).addTo(map);
 
     function applyMapTheme(isDark) {
       document.body.classList.toggle('light-theme', !isDark);
       map.removeLayer(currentTileLayer);
-      currentTileLayer = L.tileLayer(TILE_URLS[isDark ? 'carto-dark' : 'carto-light'], { maxZoom: 20 }).addTo(map);
+      currentTileLayer = L.tileLayer(TILE_URLS[isDark ? 'carto-dark' : 'carto-light'], TILE_OPTS).addTo(map);
     }
     document.getElementById('chkNightMode').addEventListener('change', (e) => applyMapTheme(e.target.checked));
 
@@ -2906,7 +2921,7 @@
         document.body.classList.toggle('light-theme', lyr === 'carto-light' || lyr === 'g-traffic');
         document.getElementById('chkNightMode').checked = (lyr === 'carto-dark' || lyr === 'g-sat');
         map.removeLayer(currentTileLayer);
-        currentTileLayer = L.tileLayer(TILE_URLS[lyr], { maxZoom: 20 }).addTo(map);
+        currentTileLayer = L.tileLayer(TILE_URLS[lyr], TILE_OPTS).addTo(map);
         document.getElementById('layersModal').style.display = 'none';
       });
     });
