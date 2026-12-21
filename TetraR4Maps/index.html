@@ -182,6 +182,7 @@
       font-weight: 800;
       letter-spacing: -0.2px;
       color: var(--text-primary);
+      white-space: nowrap;
     }
 
     .watch-pill {
@@ -214,6 +215,7 @@
       font-weight: 700;
       color: var(--text-secondary);
       letter-spacing: 0.1px;
+      white-space: nowrap;
     }
 
     .search-bar {
@@ -1703,16 +1705,16 @@
       const topTxt = document.getElementById('topWatchSyncText');
       if (connected) {
         dot.classList.add('online');
-        topTxt.textContent = 'Tetra R4 • Connected';
-        document.getElementById('btnConnectWatchfaceBle').textContent = `Đã đồng bộ ${devName || 'Tetra R4'}`;
+        topTxt.textContent = 'Tetra R4 • Đã nối';
+        document.getElementById('btnConnectWatchfaceBle').textContent = 'Đã đồng bộ Tetra R4';
         document.getElementById('settingsWatchBadge').textContent = 'iOS Shared Bluetooth • Active';
         document.getElementById('navWatchLiveBadge').textContent = 'Tetra R4 Live';
       } else {
         dot.classList.remove('online');
         topTxt.textContent = 'Tetra R4 • Chờ nối';
-        document.getElementById('btnConnectWatchfaceBle').textContent = 'Kết nối Aolon Tetra R4';
-        document.getElementById('settingsWatchBadge').textContent = 'Searching for Aolon Watch...';
-        document.getElementById('navWatchLiveBadge').textContent = 'Reconnecting...';
+        document.getElementById('btnConnectWatchfaceBle').textContent = 'Kết nối Tetra R4';
+        document.getElementById('settingsWatchBadge').textContent = 'Đang tìm đồng hồ Aolon...';
+        document.getElementById('navWatchLiveBadge').textContent = 'Đang nối lại...';
       }
       if (statusMsg !== undefined) setBleStatus(statusMsg);
     }
