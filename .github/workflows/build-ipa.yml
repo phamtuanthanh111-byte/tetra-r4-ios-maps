@@ -1,4 +1,4 @@
-name: Build Tetra R4 Maps iOS IPA
+name: Build Aolon Navigation iOS IPA
 
 on:
   push:
@@ -22,11 +22,11 @@ jobs:
           fi
           xcodegen generate
 
-      - name: Build Release iOS App (Unsigned for Sideloadly / SideStore)
+      - name: Build Release iOS App (Aolon Navigation)
         run: |
           xcodebuild clean build \
-            -project TetraR4Maps.xcodeproj \
-            -scheme TetraR4Maps \
+            -project AolonNavigation.xcodeproj \
+            -scheme AolonNavigation \
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
@@ -35,23 +35,23 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             AD_HOC_CODE_SIGNING_ALLOWED=YES
 
-      - name: Package Payload into TetraR4Maps.ipa
+      - name: Package Payload into AolonNavigation.ipa
         run: |
           mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/TetraR4Maps.app Payload/
-          zip -qry TetraR4Maps.ipa Payload
-          ls -lh TetraR4Maps.ipa
+          cp -R build/Build/Products/Release-iphoneos/AolonNavigation.app Payload/
+          zip -qry AolonNavigation.ipa Payload
+          ls -lh AolonNavigation.ipa
 
-      - name: Upload TetraR4Maps.ipa Artifact
+      - name: Upload AolonNavigation.ipa Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: TetraR4Maps-iOS-IPA
-          path: TetraR4Maps.ipa
+          name: AolonNavigation-iOS-IPA
+          path: AolonNavigation.ipa
 
       - name: Publish Latest GitHub Release IPA
         uses: softprops/action-gh-release@v2
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: "Tetra R4 Maps iOS v1.0.${{ github.run_number }} (Shared Bluetooth + Background GPS)"
-          files: TetraR4Maps.ipa
+          tag_name: v1.1.${{ github.run_number }}
+          name: "Aolon Navigation iOS v1.1.${{ github.run_number }} (G-Navigation Style + Shared Bluetooth)"
+          files: AolonNavigation.ipa

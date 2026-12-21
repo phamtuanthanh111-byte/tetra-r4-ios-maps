@@ -1,6 +1,6 @@
-name: TetraR4Maps
+name: AolonNavigation
 options:
-  bundleIdPrefix: com.wonmi.tetrar4
+  bundleIdPrefix: com.aolon
   deploymentTarget:
     iOS: "16.0"
 settings:
@@ -8,12 +8,12 @@ settings:
     SWIFT_VERSION: "5.9"
     TARGETED_DEVICE_FAMILY: "1"
     IPHONEOS_DEPLOYMENT_TARGET: "16.0"
-    MARKETING_VERSION: "1.0.0"
-    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.1.0"
+    CURRENT_PROJECT_VERSION: "2"
     ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-    PRODUCT_BUNDLE_IDENTIFIER: com.wonmi.tetrar4.maps
+    PRODUCT_BUNDLE_IDENTIFIER: com.aolon.navigation
 targets:
-  TetraR4Maps:
+  AolonNavigation:
     type: application
     platform: iOS
     sources:
@@ -23,25 +23,27 @@ targets:
     info:
       path: TetraR4Maps/Info.plist
       properties:
-        CFBundleDisplayName: "Tetra R4 Maps"
-        CFBundleShortVersionString: "1.0.0"
-        CFBundleVersion: "1"
+        CFBundleDisplayName: "Aolon Navigation"
+        CFBundleName: "Aolon Navigation"
+        CFBundleShortVersionString: "1.1.0"
+        CFBundleVersion: "2"
         LSRequiresIPhoneOS: true
         UILaunchScreen:
           UIColorName: ""
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
-        NSBluetoothAlwaysUsageDescription: "Ứng dụng dùng chung kết nối Bluetooth iOS có sẵn của đồng hồ Aolon Tetra R4 để hiển thị mũi tên dẫn đường trực tiếp lên mặt đồng hồ mà không cần ngắt GloryFitPro."
-        NSBluetoothPeripheralUsageDescription: "Kết nối mặt đồng hồ Aolon Tetra R4 để truyền mũi tên và số mét ngã rẽ."
-        NSLocationWhenInUseUsageDescription: "Định vị GPS chính xác để tính khoảng cách từng mét tới ngã rẽ và bắn lên mặt đồng hồ Aolon Tetra R4."
-        NSLocationAlwaysAndWhenInUseUsageDescription: "Giữ dẫn đường lên mặt đồng hồ Aolon Tetra R4 hoạt động liên tục ngay cả khi bạn khóa màn hình bỏ túi hoặc mở App Google Maps chính chủ."
+        NSBluetoothAlwaysUsageDescription: "Aolon Navigation tự động đồng bộ kết nối Bluetooth iOS của đồng hồ Aolon để hiển thị chỉ đường trực tiếp lên cổ tay mà không cần tắt GloryFitPro."
+        NSBluetoothPeripheralUsageDescription: "Truyền mũi tên chỉ đường và khoảng cách ngã rẽ sang đồng hồ Aolon."
+        NSLocationWhenInUseUsageDescription: "Định vị GPS chính xác cho xe máy & ô tô để đẩy khoảng cách ngã rẽ lên đồng hồ Aolon."
+        NSLocationAlwaysAndWhenInUseUsageDescription: "Giữ Aolon Navigation dẫn đường lên cổ tay ngay cả khi bạn khóa màn hình bỏ túi hoặc mở Google Maps gốc."
         UIBackgroundModes:
           - location
           - bluetooth-central
           - audio
         CFBundleURLTypes:
-          - CFBundleURLName: "com.wonmi.tetrar4.maps"
+          - CFBundleURLName: "com.aolon.navigation"
             CFBundleURLSchemes:
+              - aolonnav
               - tetrar4
         LSApplicationQueriesSchemes:
           - comgooglemaps
