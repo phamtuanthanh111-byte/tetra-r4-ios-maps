@@ -1,0 +1,57 @@
+name: Build Tetra R4 Maps iOS IPA
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-unsigned-ipa:
+    runs-on: macos-14
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Generate Xcode Project via XcodeGen
+        run: |
+          if ! command -v xcodegen &> /dev/null; then
+            brew install xcodegen
+          fi
+          xcodegen generate
+
+      - name: Build Release iOS App (Unsigned for Sideloadly / SideStore)
+        run: |
+          xcodebuild clean build \
+            -project TetraR4Maps.xcodeproj \
+            -scheme TetraR4Maps \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES
+
+      - name: Package Payload into TetraR4Maps.ipa
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/TetraR4Maps.app Payload/
+          zip -qry TetraR4Maps.ipa Payload
+          ls -lh TetraR4Maps.ipa
+
+      - name: Upload TetraR4Maps.ipa Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TetraR4Maps-iOS-IPA
+          path: TetraR4Maps.ipa
+
+      - name: Publish Latest GitHub Release IPA
+        uses: softprops/action-gh-release@v2
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: "Tetra R4 Maps iOS v1.0.${{ github.run_number }} (Shared Bluetooth + Background GPS)"
+          files: TetraR4Maps.ipa
