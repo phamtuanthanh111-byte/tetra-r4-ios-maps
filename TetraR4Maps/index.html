@@ -61,6 +61,13 @@
       -webkit-tap-highlight-color: transparent;
       user-select: none;
       font-variant-numeric: tabular-nums;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    *::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
     }
 
     body {
@@ -418,7 +425,8 @@
       padding: 13px 14px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
+      overflow: hidden;
       box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
     }
 
@@ -444,7 +452,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
+      white-space: nowrap;
       cursor: pointer;
       transition: all 0.18s;
     }
@@ -500,31 +509,86 @@
       display: none;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       background: var(--accent-dim);
       border: 1px solid rgba(0, 229, 153, 0.24);
-      padding: 8px 12px;
+      padding: 8px 11px;
       border-radius: 12px;
     }
+    .metric-left {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
     .metric-time {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       color: var(--accent);
       letter-spacing: -0.3px;
+      white-space: nowrap;
     }
     .metric-sub {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
+    .btn-steps-inline {
+      border: 1px solid rgba(0, 229, 153, 0.35);
+      background: rgba(0, 229, 153, 0.12);
+      color: var(--accent);
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .quick-save-row {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .btn-save-chip {
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-hover);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-save-chip svg { color: var(--accent); opacity: 0.85; }
+    .btn-save-chip:active { background: var(--accent-dim); color: var(--accent); }
 
     .action-row {
       display: flex;
       gap: 7px;
       align-items: center;
+      width: 100%;
     }
     .btn-cta {
-      flex: 1;
+      flex: 1.35;
+      min-width: 118px;
       height: 44px;
+      padding: 0 14px;
       border-radius: 13px;
       border: none;
       background: var(--accent);
@@ -535,7 +599,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
+      white-space: nowrap;
       cursor: pointer;
       box-shadow: 0 6px 20px var(--accent-glow);
       transition: transform 0.15s;
@@ -544,7 +609,7 @@
 
     .btn-sec {
       height: 44px;
-      padding: 0 13px;
+      padding: 0 12px;
       border-radius: 13px;
       border: 1px solid var(--border-highlight);
       background: var(--surface-hover);
@@ -554,9 +619,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .btn-sec:active { background: rgba(255,255,255,0.12); }
 
@@ -1256,28 +1322,40 @@
     </div>
 
     <div class="route-metrics" id="cardRouteSummary">
-      <span class="metric-time" id="cardMinsText">0 phút</span>
-      <span class="metric-sub" id="cardKmEtaText">0 km</span>
+      <div class="metric-left">
+        <span class="metric-time" id="cardMinsText">0 phút</span>
+        <span class="metric-sub" id="cardKmEtaText">0 km</span>
+      </div>
+      <button class="btn-steps-inline" id="btnViewSteps" title="Danh sách chặng">
+        Chặng
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="quick-save-row" id="quickSaveRow">
+      <button class="btn-save-chip" id="btnSaveHome" title="Lưu làm Nhà riêng">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Lưu làm Nhà
+      </button>
+      <button class="btn-save-chip" id="btnSaveWork" title="Lưu làm Công ty">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        Lưu Công ty
+      </button>
     </div>
 
     <div class="action-row">
       <button class="btn-cta" id="btnStartNavigation">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg>
-        Bắt đầu
+        <span>Bắt đầu</span>
       </button>
       <button class="btn-sec" id="btnDirections" title="Tùy chỉnh lộ trình">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
-        Tuyến
+        <span>Tuyến</span>
       </button>
       <button class="btn-sec" id="btnCoPilotGmap" title="Chạy nền song song Google Maps">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        GMap
+        <span>GMap</span>
       </button>
-      <button class="btn-sec" id="btnViewSteps" style="display:none;" title="Danh sách chặng">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-      </button>
-      <button class="btn-sec" id="btnSaveHome" style="display:none;" title="Lưu làm Nhà">Nhà</button>
-      <button class="btn-sec" id="btnSaveWork" style="display:none;" title="Lưu làm Công ty">C.Ty</button>
       <button class="btn-sec" id="btnShareMyLoc" style="display:none;"></button>
     </div>
   </div>
@@ -1327,10 +1405,10 @@
 
       <div style="display:flex;gap:8px;width:100%;">
         <button class="btn-cta" id="btnConnectWatchfaceBle" style="height:42px;font-size:12.5px;">
-          Đã đồng bộ Aolon Tetra R4
+          Đồng bộ Tetra R4
         </button>
         <button class="btn-sec" id="btnRestoreNormalWatch" style="height:42px;font-size:12px;">
-          Mặt đồng hồ °C
+          Mặt °C
         </button>
       </div>
       <div id="bleDebugStatus" style="font-size:11.5px;color:var(--text-secondary);text-align:center;display:none;"></div>
@@ -2301,8 +2379,7 @@
       document.getElementById('closePlaceCardBtn').style.display = 'none';
       document.getElementById('cardRouteSummary').style.display = 'none';
       document.getElementById('btnViewSteps').style.display = 'none';
-      document.getElementById('btnSaveHome').style.display = 'none';
-      document.getElementById('btnSaveWork').style.display = 'none';
+      document.getElementById('quickSaveRow').style.display = 'none';
       document.getElementById('cardPlaceTitle').textContent = 'Chọn lộ trình của bạn';
       document.getElementById('cardPlaceAddress').textContent = 'Chạm bản đồ hoặc tìm kiếm để đồng bộ chỉ đường sang đồng hồ Aolon';
       if (destMarker) { map.removeLayer(destMarker); destMarker = null; }
@@ -2508,6 +2585,20 @@
       if (m) { sfInput.value = m; if (!(await handleGoogleMapsInput(m))) performSmartSearch(m, false); }
     });
 
+    async function reverseGeocodeVietnamese(latlng) {
+      try {
+        const res = await fetch(`https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/reverseGeocode?location=${latlng[1]},${latlng[0]}&f=pjson&langCode=vi`);
+        if (!res.ok) return null;
+        const d = await res.json();
+        if (d && d.address) {
+          const name = d.address.PlaceName || d.address.Address || d.address.Neighborhood || '';
+          const sub = [d.address.Neighborhood, d.address.District || d.address.City].filter(Boolean).join(', ');
+          if (name) return { title: name, address: sub };
+        }
+      } catch (e) {}
+      return null;
+    }
+
     function selectPlaceOnMap(latlng, title, address = '', autoOpenDirections = false, flyToPin = true) {
       switchGnavTab('map');
       destLatLng = latlng; destTitle = title; destAddress = address;
@@ -2521,8 +2612,19 @@
       document.getElementById('cardPlaceTitle').textContent = title;
       document.getElementById('cardPlaceAddress').textContent = address ? `${address} • ${distKm} km` : `Cách vị trí hiện tại ${distKm} km`;
       document.getElementById('closePlaceCardBtn').style.display = 'flex';
-      document.getElementById('btnSaveHome').style.display = 'flex';
-      document.getElementById('btnSaveWork').style.display = 'flex';
+      document.getElementById('quickSaveRow').style.display = 'grid';
+      if (title === 'Tọa độ đã chọn' || title === 'Vị trí đã ghim') {
+        reverseGeocodeVietnamese(latlng).then(rg => {
+          if (rg && destLatLng && Math.abs(destLatLng[0] - latlng[0]) < 0.0001) {
+            destTitle = rg.title;
+            destAddress = rg.address || address;
+            pillSearchLabel.textContent = destTitle;
+            document.getElementById('destLabel').textContent = destTitle;
+            document.getElementById('cardPlaceTitle').textContent = destTitle;
+            document.getElementById('cardPlaceAddress').textContent = destAddress ? `${destAddress} • ${distKm} km` : `Cách vị trí hiện tại ${distKm} km`;
+          }
+        });
+      }
       calculateRoute(userLatLng, destLatLng, true);
       if (autoOpenDirections) {
         document.getElementById('exploreHeader').style.display = 'none';
